@@ -562,7 +562,15 @@ Deferred: exact-subnet OSPF statements (5). I verified the eight SVI statements
 are correct, but I kept one /16 statement because all campus addressing is in
 
 ## Interaction 5
-**My prompt:** 
-**Copilot's recommendation:**
-**Decision:** Accepted / Modified / Rejected
-**My technical reason:** (why, in your own words)
+**My prompt:** Is this Cisco ACL correct for blocking the 10.50.3.96/27 sandbox from internal networks but allowing the Internet? Give 3 bullets max.
+
+ip access-list extended SANDBOX_IN
+ permit udp any eq bootpc any eq bootps
+ permit udp 10.50.3.96 0.0.0.31 host 10.50.3.130 eq domain
+ deny ip 10.50.3.96 0.0.0.31 10.50.0.0 0.0.255.255
+ permit ip any any
+**Copilot's recommendation:** Mostly correct if applied inbound on the VLAN 90 SVI and all internal networks to block are within 10.50.0.0/16. The DNS permit comes before the deny, so sandbox clients can reach 10.50.3.130 on UDP/53; the final permit allows other traffic, including Internet traffic.
+Check the scope: the deny won’t block internal networks outside 10.50.0.0/16. Add denies for those ranges too if they exist. As written, it also allows direct DNS to Internet servers.
+The DHCP permit is appropriate for client DHCP requests when this ACL is on the sandbox SVI. Confirm the ACL is actually applied inbound there; otherwise it won’t enforce the intended policy.
+**Decision:** Accepted with no config changes
+**My technical reason:** Copilot's answer is accurate, but it found nothing that needs fixing.
