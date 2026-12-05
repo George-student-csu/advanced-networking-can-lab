@@ -88,3 +88,15 @@ departments, so these splits are my assumptions, listed in `ip-addressing.md`.
 | Internet, NAT, firewall, DMZ, ACLs | Not started |
 | Wireless | Not started |
 | Verification testing | Not started |
+
+| Stage | Status |
+|---|---|
+| Design, VLANs, and IPv4 addressing | Complete |
+| Campus build, VLANs, trunks, gateways | In progress |
+| OSPF and inter-building routing | In progress |
+| DHCP | In progress |
+| Servers and DMZ | In progress |
+| Internet, NAT, and firewall | In progress |
+| ACLs and security | In progress |
+| Wireless | Not started |
+| Verification testing | Not started |
