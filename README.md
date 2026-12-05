@@ -46,7 +46,7 @@ Two core switches (CORE-SW1, CORE-SW2) sit in the Building A server room and
 connect to every distribution switch by fiber.
 
 **Major devices.** 10 access switches, 3 distribution switches, 2 core switches,
-CAMPUS-FW1 (firewall), IDS-IPS1, EDGE-RTR1, ISP-RTR, a server room (2 application
+CAMPUS-FW1 (firewall), IDS-IPS1, represented as a sensor on a mirror port of the core-to-firewall link, EDGE-RTR1, ISP-RTR, a server room (2 application
 servers, primary and backup file servers, print server, NAS, KMS administrative
 device, UPS), and a DMZ with WEB-DMZ1 and PROXY-DMZ1.
 
