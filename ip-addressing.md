@@ -20,6 +20,7 @@ Address block: **10.50.0.0/16**. Method: VLSM, largest subnet first, every subne
 - Growth allowance: 50% (rounded up). Gateway allowance: 1 address per subnet.
 - Gateway = first usable address of each subnet (the SVI on the building distribution switch). DMZ gateway = CAMPUS-FW1 DMZ interface.
 - No VLAN spans two buildings (routed design), so wireless and management use one VLAN and subnet per building. This is why those VLANs differ in ID per building.
+- DMZ-SW1, CAMPUS-FW1 management, IDS-IPS1 and AP addresses listed under management are reserved for documentation; they are not configurable in Packet Tracer.
 
 ## 3. Subnet calculations
 
