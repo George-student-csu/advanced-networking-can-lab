@@ -14,8 +14,12 @@ Every Copilot suggestion is checked before use; see `copilot-design-log.md`.
 | Stage | Status |
 |---|---|
 | Design, VLANs, and IPv4 addressing | Complete |
-| Packet Tracer build (switching, routing, DHCP) | In progress |
-| Internet, NAT, firewall, DMZ, ACLs | Not started |
+| Campus build, VLANs, trunks, gateways | In progress |
+| OSPF and inter-building routing | In progress |
+| DHCP | In progress |
+| Servers and DMZ | In progress |
+| Internet, NAT, and firewall | In progress |
+| ACLs and security | In progress |
 | Wireless | Not started |
 | Verification testing | Not started |
 
@@ -25,10 +29,10 @@ Every Copilot suggestion is checked before use; see `copilot-design-log.md`.
 - `design-plan.md` - architecture decisions, switch placement, VLAN plan, and draft security policy
 - `topology-sketch.png` - logical topology sketch
 - `copilot-design-log.md` - Copilot interactions and my evaluation of each
-- `verification.md` - connectivity and security test results (to be added)
-- `configs/` and `screenshots/` - device configurations and test evidence (to be added)
-- - `configs/configs-day2.md` - switch, routing, and DHCP configurations for all 16 switches
+- `configs/configs-day2.md` - switch, routing, and DHCP configurations for all 16 switches
 - `day2-build-guide.md` - cabling, build order, test plan, and troubleshooting
+- `configs/configs-day3.md` - Internet edge, firewall, DMZ, and ACL configurations
+- `day3-build-guide.md` - Day 3 build steps, test plan, and troubleshooting
 
 ## Topology sketch
 
@@ -79,24 +83,4 @@ Staff VLAN. A draft policy matrix is in `design-plan.md`. (ACLs planned.)
 The lab does not specify how offices, lecture PCs, and wireless clients divide among
 departments, so these splits are my assumptions, listed in `ip-addressing.md`.
 
-| Stage | Status |
-|---|---|
-| Design, VLANs, and IPv4 addressing | Complete |
-| Campus build: switches, VLANs, trunks, gateways (Day 2) | In progress |
-| OSPF and inter-building routing | In progress |
-| DHCP | In progress |
-| Internet, NAT, firewall, DMZ, ACLs | Not started |
-| Wireless | Not started |
-| Verification testing | Not started |
 
-| Stage | Status |
-|---|---|
-| Design, VLANs, and IPv4 addressing | Complete |
-| Campus build, VLANs, trunks, gateways | In progress |
-| OSPF and inter-building routing | In progress |
-| DHCP | In progress |
-| Servers and DMZ | In progress |
-| Internet, NAT, and firewall | In progress |
-| ACLs and security | In progress |
-| Wireless | Not started |
-| Verification testing | Not started |
