@@ -21,7 +21,7 @@ Every Copilot suggestion is checked before use; see `copilot-design-log.md`.
 | Internet, NAT, and firewall | Complete |
 | ACLs and security | Complete |
 | Wireless | Complete |
-| Verification testing | In process |
+| Verification testing | Complete |
 
 ## Repository contents
 
