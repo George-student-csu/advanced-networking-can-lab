@@ -14,17 +14,18 @@ Every Copilot suggestion is checked before use; see `copilot-design-log.md`.
 | Stage | Status |
 |---|---|
 | Design, VLANs, and IPv4 addressing | Complete |
-| Campus build, VLANs, trunks, gateways | In progress |
-| OSPF and inter-building routing | In progress |
-| DHCP | In progress |
-| Servers and DMZ | In progress |
-| Internet, NAT, and firewall | In progress |
-| ACLs and security | In progress |
-| Wireless | Not started |
-| Verification testing | Not started |
+| Campus build, VLANs, trunks, gateways | Complete |
+| OSPF and inter-building routing | Complete |
+| DHCP | Complete |
+| Servers and DMZ | Complete |
+| Internet, NAT, and firewall | Complete |
+| ACLs and security | Complete |
+| Wireless | Complete |
+| Verification testing | In process |
 
 ## Repository contents
 
+- `CAN_Project.pkt` - completed Packet Tracer .pkt file containing the completed project
 - `ip-addressing.md` - endpoint counts, assumptions, CIDR/VLSM calculations, and the full addressing table
 - `design-plan.md` - architecture decisions, switch placement, VLAN plan, and draft security policy
 - `topology-sketch.png` - logical topology sketch
@@ -33,6 +34,7 @@ Every Copilot suggestion is checked before use; see `copilot-design-log.md`.
 - `day2-build-guide.md` - cabling, build order, test plan, and troubleshooting
 - `configs/configs-day3.md` - Internet edge, firewall, DMZ, and ACL configurations
 - `day3-build-guide.md` - Day 3 build steps, test plan, and troubleshooting
+- `verification.md` - Verifications done
 
 ## Topology sketch
 
