@@ -26,15 +26,19 @@ Every Copilot suggestion is checked before use; see `copilot-design-log.md`.
 ## Repository contents
 
 - `CAN_Project.pkt` - completed Packet Tracer .pkt file containing the completed project
-- `ip-addressing.md` - endpoint counts, assumptions, CIDR/VLSM calculations, and the full addressing table
-- `design-plan.md` - architecture decisions, switch placement, VLAN plan, and draft security policy
-- `topology-sketch.png` - logical topology sketch
+- `README.md` - This document
 - `copilot-design-log.md` - Copilot interactions and my evaluation of each
-- `configs/configs-day2.md` - switch, routing, and DHCP configurations for all 16 switches
 - `day2-build-guide.md` - cabling, build order, test plan, and troubleshooting
-- `configs/configs-day3.md` - Internet edge, firewall, DMZ, and ACL configurations
 - `day3-build-guide.md` - Day 3 build steps, test plan, and troubleshooting
+- `day4-guide.md` - Day 4 Test, Fix, Document, Submit
+- `design-plan.md` - architecture decisions, switch placement, VLAN plan, and draft security policy
+- `ip-addressing.md` - endpoint counts, assumptions, CIDR/VLSM calculations, and the full addressing table
+- `topology-sketch.png` - logical topology sketch
 - `verification.md` - Verifications done
+- `configs/configs-day2.md` - switch, routing, and DHCP configurations for all 16 switches
+- `configs/configs-day3.md` - Internet edge, firewall, DMZ, and ACL configurations
+- `screenshots/` - Screen shots for all tests and supporting evidence
+
 
 ## Topology sketch
 
