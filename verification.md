@@ -6,28 +6,28 @@ Every row below starts as "Not yet tested". I change the Actual and Result colum
 
 | # | Test | Source | Destination | Expected | Actual | Result | Evidence |
 |---|---|---|---|---|---|---|---|
-| 1 | Department workstation to local gateway | PC-CS | 10.50.1.1 | Reachable | Reachable | Pass | [test1](screenshots/Test1.png) |
-| 2 | Department workstation to another building | PC-CS | PC-ENG | Reachable | Reachable | Pass | [test2](screenshots/Test2.png) |
-| 3 | Department workstation to campus server | PC-CS | FILE-SRV1 10.50.3.133 | Reachable | | Not yet tested | |
-| 4 | Wireless client to wireless gateway | Smartphone (Building A) | 10.50.0.1 | Reachable | | Not yet tested | |
-| 5 | Wireless client to campus server | Smartphone | FILE-SRV1 10.50.3.133 | Reachable | | Not yet tested | |
-| 6 | Wireless client to Internet | Smartphone | 198.51.100.10 | Reachable | | Not yet tested | |
-| 7 | Administrative workstation to authorized server | PC-ADM (10.50.3.72) | APP-SRV1 10.50.3.131 | Reachable | | Not yet tested | |
-| 8 | IT workstation to infrastructure device | PC-ITS | BLDGA-F1-SW1 10.50.3.162 | Reachable | | Not yet tested | |
-| 9 | Internal workstation to Internet | PC-CS | 198.51.100.10 | Reachable, source translated by PAT | | Not yet tested | |
-| 10 | External host to DMZ web server | EXT-HOST1 | http://203.0.113.8 | Web page loads | | Not yet tested | |
-| 11 | External host to internal workstation | EXT-HOST1 | PC-CS 10.50.1.8 | **Blocked** | | Not yet tested | |
-| 12 | IT Sandbox to prohibited administrative resource | PC-SBX | PC-ADM 10.50.3.72 and FILE-SRV1 10.50.3.133 | **Blocked** | | Not yet tested | |
-| 13 | Inter-building routing | PC-ENG | PC-HUM 10.50.3.9 | Reachable | | Not yet tested | |
-| 14 | DHCP assignment | Each test PC | `ipconfig /all` | Correct subnet, gateway, DNS | | Not yet tested | |
-| 15 | DNS name resolution | PC-CS | web-dmz1.northstar.test | Resolves to 10.50.3.210 | | Not yet tested | |
+| 1 | Department workstation to local gateway | PC-CS | 10.50.1.1 | Reachable | Reachable | Pass | [Test1](screenshots/Test1.png) |
+| 2 | Department workstation to another building | PC-CS | PC-ENG | Reachable | Reachable | Pass | [Test2](screenshots/Test2.png) |
+| 3 | Department workstation to campus server | PC-CS | FILE-SRV1 10.50.3.133 | Reachable | Reachable | Pass | [Test3](screenshots/Test3.png) |
+| 4 | Wireless client to wireless gateway | Smartphone (Building A) | 10.50.0.1 | Reachable | Reachable | Pass | [Test4](screenshots/Test4.png) |
+| 5 | Wireless client to campus server | Smartphone | FILE-SRV1 10.50.3.133 | Reachable | Reachable | Pass | [Test5](screenshots/Test5.png) |
+| 6 | Wireless client to Internet | Smartphone | 198.51.100.10 | Reachable | Reachable | Pass | [Test6](screenshots/Test6.png) |
+| 7 | Administrative workstation to authorized server | PC-ADM (10.50.3.72) | APP-SRV1 10.50.3.131 | Reachable | Reachable | Pass | [Test7](screenshots/Test7.png) |
+| 8 | IT workstation to infrastructure device | PC-ITS | BLDGA-F1-SW1 10.50.3.162 | Reachable | Reachable | Pass | [Test8](screenshots/Test8.png) |
+| 9 | Internal workstation to Internet | PC-CS | 198.51.100.10 | Reachable, source translated by PAT | Reachable, source translated by PAT | Pass | [Test9](screenshots/Test9.png) |
+| 10 | External host to DMZ web server | EXT-HOST1 | http://203.0.113.8 | Web page loads | Web page loaded | Pass | [Test10](screenshots/Test10.png) |
+| 11 | External host to internal workstation | EXT-HOST1 | PC-CS 10.50.1.8 | Blocked | Blocked | Pass | [Test11](screenshots/Test11.png) |
+| 12 | IT Sandbox to prohibited administrative resource | PC-SBX | PC-ADM 10.50.3.72 and FILE-SRV1 10.50.3.133 | Blocked | Reachable | Fail | [Test12](screenshots/Test12.png) |
+| 13 | Inter-building routing | PC-ENG | PC-HUM 10.50.3.9 | Reachable | Reachable | Pass | [Test13](screenshots/Test13.png) |
+| 14 | DHCP assignment | Each test PC | `ipconfig /all` | Correct subnet, gateway, DNS | Correct subnet, gateway, DNS | Pass | [Test14](screenshots/Test14.png) |
+| 15 | DNS name resolution | PC-CS | web-dmz1.northstar.test | Resolves to 10.50.3.210 | Resolved to 10.50.3.210 | Pass | [Test15](screenshots/Test15.png) |
 
 ## Extra tests
 
 | # | Test | Source | Destination | Expected | Actual | Result | Evidence |
 |---|---|---|---|---|---|---|---|
-| 16 | Public web server only allows web ports | EXT-HOST1 | ping 203.0.113.8 | **Blocked** | | Not yet tested | |
-| 17 | Management network is protected | PC-CS | BLDGA-F1-SW1 10.50.3.162 | **Blocked** (PC-ITS succeeds) | | Not yet tested | |
+| 16 | Public web server only allows web ports | EXT-HOST1 | ping 203.0.113.8 | Blocked | Blocked | Pass | [Test16](screenshots/Test16.png) |
+| 17 | Management network is protected | PC-CS | BLDGA-F1-SW1 10.50.3.162 | Blocked (PC-ITS succeeds) | Reachable (PC-ITS succeeds) | Fail | [Test17](screenshots/Test17.png) |
 
 ## Why the blocked tests are correct
 
@@ -40,13 +40,12 @@ Fill these in after the tests run. Use the evidence you actually saw.
 
 ## Supporting output
 
-Add screenshots to the `screenshots/` folder and link them above. Useful ones:
 
-- `show ip ospf neighbor` on CORE-SW1 and each distribution switch
-- `show ip route ospf` on DSW-A
-- `show access-lists` on the switch that holds SANDBOX_IN (shows hit counts)
-- `show ip nat translations` on EDGE-RTR1
-- Simulation Mode view of a dropped packet for tests 11 and 12
+
+- `show ip ospf neighbor` on CORE-SW1 and each distribution switch | [CoreSW1](screenshots/SW1-OSPF.png) |
+- `show ip route ospf` on DSW-A | [DSW-A OSPF Route](screenshots/DSW-A-OSPF-ROUTE.png) |
+- `show ip nat translations` on EDGE-RTR1 | [Edge Router NAT](screenshots/EDGE-ROUTER-NAT.png) |
+
 
 ## Problems found and fixed
 
