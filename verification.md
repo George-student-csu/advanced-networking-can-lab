@@ -6,8 +6,8 @@ Every row below starts as "Not yet tested". I change the Actual and Result colum
 
 | # | Test | Source | Destination | Expected | Actual | Result | Evidence |
 |---|---|---|---|---|---|---|---|
-| 1 | Department workstation to local gateway | PC-CS (10.50.1.8) | 10.50.1.1 | Reachable | | Not yet tested | |
-| 2 | Department workstation to another building | PC-CS | PC-ENG 10.50.2.138 | Reachable | | Not yet tested | |
+| 1 | Department workstation to local gateway | PC-CS | 10.50.1.1 | Reachable | Reachable | Pass | [test1](screenshots/test1.png) |
+| 2 | Department workstation to another building | PC-CS | PC-ENG | Reachable | Reachable | Pass | [test2](screenshots/test2.png) |
 | 3 | Department workstation to campus server | PC-CS | FILE-SRV1 10.50.3.133 | Reachable | | Not yet tested | |
 | 4 | Wireless client to wireless gateway | Smartphone (Building A) | 10.50.0.1 | Reachable | | Not yet tested | |
 | 5 | Wireless client to campus server | Smartphone | FILE-SRV1 10.50.3.133 | Reachable | | Not yet tested | |
