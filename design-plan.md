@@ -1,6 +1,6 @@
 # Campus Design Plan (Day 1)
 
-Companion to `ip-addressing.md`. Decisions here drive the Packet Tracer build, so change them now rather than mid-build. Items marked **assumed** are not in the lab text; confirm with your instructor.
+Companion to `ip-addressing.md`. Decisions here drive the Packet Tracer build, so change them now rather than mid-build. Items marked **assumed** are not in the lab text
 
 ![Topology sketch](topology-sketch.png)
 
@@ -35,7 +35,6 @@ Companion to `ip-addressing.md`. Decisions here drive the Packet Tracer build, s
 
 Note: the last column already includes each switch's management VLAN (201 for Building A, 202 for B, 203 for C). When you configure trunks, allow only the VLANs listed for that switch and use the unused native VLAN 999.
 
-Packet Tracer simplification: you do not have to draw every printer and PC. Place representative devices and label each group with the real count (for example "Lab A - 20 PCs"). The rubric asks for correct counts, so show them in labels and documentation.
 
 ## 3. VLAN plan
 
@@ -71,18 +70,10 @@ Packet Tracer simplification: you do not have to draw every printer and PC. Plac
 | Management VLANs, KMS-ADMIN1 | Network devices | Permit only from IT Staff VLAN 80 |
 | Administration | Server-room devices | Permit the services it needs |
 
-## 5. Open questions for your instructor
+## 5. Open questions for instructor
 1. Are my department-to-office and lecture-PC splits acceptable, since the lab doesn't specify them?
 2. Is Copilot Free acceptable as the Copilot access method?
 3. Which Packet Tracer device may represent the IDS/IPS and KMS device (closest-device labeling is allowed)?
 
-## 6. Copilot prompts to run today (log the real results in `copilot-design-log.md`)
-Run at least two today. Use your own numbers so you can check the answers.
 
-1. "A subnet must support 45 hosts plus 50% growth and one gateway. How many host bits, what CIDR prefix, and what is the subnet mask? Show the arithmetic."
-   Check it by hand: 45 + 23 + 1 = 69, and 2^7 - 2 = 126 >= 69, so the answer should be /25. If it picks /24 or /26, that's a correction worth logging.
-2. "Given 10.50.0.0/16, allocate these VLANs with VLSM, largest first, with no overlaps: [paste your host counts]. Give network, mask, gateway, usable range, broadcast."
-   Compare every row with `ip-addressing.md`. Look for overlaps, a host assigned the broadcast address, and oversized subnets.
-3. Later: ask it to review one ACL for security mistakes, or to confirm that a command exists in Packet Tracer.
 
-Your log entries must contain your actual prompts and your own accept/modify/reject reasons. Do not copy mine.
