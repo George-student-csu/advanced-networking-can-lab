@@ -2,12 +2,11 @@
 
 Order matters. Do **[P1]** items first so partial work still shows a communicating network: Internet edge (Part E), servers (C), DMZ (D), then ACLs (G). Wireless (F) and the full endpoint population (A) come after. All commands are in `configs-day3.md`, and nothing here has been run in Packet Tracer.
 
-> **Reality check.** The due date was today, December 4. If it is firm, ask your instructor now about an extension and submit whatever is working with honest status notes. Do not mark anything Complete in the README unless you tested it.
 
 ## Part A: Populate the network [P2]
 
 The rubric explicitly checks lab counts, so place **all lab PCs**: Lab A 20 PCs on BLDGA-F1-SW1 fa0/1-20, Lab B 10 PCs on BLDGA-F1-SW2 fa0/1-10, Lab C 15 PCs on BLDGB-F1-SW1 fa0/1-15. Faster method: build one PC, confirm it is set to DHCP, select it, press Ctrl+C then Ctrl+V repeatedly, then cable with the "Automatically choose connection type" cable. Group each lab with a rectangle and a label such as "Lab A - 20 PCs".
-For lecture computers, faculty workstations and printers, ask your instructor how fully each repeated group must be populated. A common compromise is one real device per group with a label showing the true count (for example "CS offices: 5 workstations + 5 printers"). Say in the README which groups are representative.
+For lecture computers, faculty workstations and printers, computer each computer represents an office.
 
 ## Part B: DHCP check [P1]
 
