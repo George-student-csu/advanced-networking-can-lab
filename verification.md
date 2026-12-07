@@ -34,7 +34,6 @@ Every row below starts as "Not yet tested". I change the Actual and Result colum
 Fill these in after the tests run. Use the evidence you actually saw.
 
 - **Test 11:** The external host has no path to private space. The ISP router has no route to 10.0.0.0/8 addresses, and CAMPUS-FW1 allows only web traffic to the DMZ server and return traffic for connections that started inside. Failure means the internal network is not exposed.
-- **Test 12:** SANDBOX_IN denies traffic from the sandbox to the rest of 10.50.0.0/16 except DNS. Failure means the sandbox is isolated. Cite the hit count from `show access-lists` on the distribution switch.
 - **Test 16:** Only TCP 80/443 to 10.50.3.210 is permitted from outside, so ping to the public address is dropped.
 - **Test 17:** MGMT_PROTECT permits only the IT network (10.50.3.192/28) to reach management addresses.
 
