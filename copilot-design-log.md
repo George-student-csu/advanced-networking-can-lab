@@ -1,107 +1,74 @@
 # Copilot Design Log
 
+GitHub Copilot was used as a review aid for the subnet math, ACL, DHCP, and NAT work in this project. Each entry shows my prompt, a summary of Copilot's answer, my decision (accepted, modified, or rejected), and my technical reason. I checked every answer against my final addressing plan (`ip-addressing.md`) and the tested configuration (`configs/`, `verification.md`) before deciding.
+
+| # | Topic | Decision |
+|---|---|---|
+| 1 | Subnet math for 10.50.2.192/27 | Accepted |
+| 2 | Wildcard mask for 10.50.3.96/27 | Accepted |
+| 3 | DHCP exclusions | Accepted |
+| 4 | Static NAT versus PAT | Accepted, with an addition |
+| 5 | ACL entry order | Principle accepted, example modified |
+| 6 | Review of the DSW-A configuration (21 findings) | Modified: most findings rejected or corrected |
+
 ## Interaction 1
-**My prompt:** I'm designing a campus network from 10.50.0.0/16 using VLSM. For each network
-below, show the arithmetic: required addresses = hosts + 50% growth (rounded
-up) + 1 for the gateway, then the host bits, CIDR prefix, subnet mask, and
-number of usable hosts.
+**My prompt:** In 10.50.2.192/27, what are the subnet mask, network address, usable host range, and broadcast address? Show the steps.
 
-- Computer Science: 45 hosts
-- Business: 15 hosts
-- Humanities: 16 hosts
-- IT Staff: 6 hosts
-- Wireless Building A: 120 hosts
-**Copilot's recommendation:** Using required addresses = hosts + ⌈hosts × 50%⌉ + 1 gateway, choose the smallest subnet whose usable-host count meets that requirement. Allocating from largest to smallest:
+**Copilot's recommendation:** A /27 leaves 5 host bits, so the mask is 255.255.255.224. The block size is 256 - 224 = 32, so subnets start at 0, 32, 64, 96, 128, 160, 192, and 224. The network address is 10.50.2.192, the broadcast address is 10.50.2.223 (one below the next subnet at 10.50.2.224), and the usable range is 10.50.2.193 to 10.50.2.222.
 
-Network	Arithmetic	Required addresses	Host bits	CIDR	Subnet mask	Usable hosts	Suggested subnet
-Wireless Building A	120 + ⌈60⌉ + 1	181	8	/24	255.255.255.0	254	10.50.0.0/24
-Computer Science	45 + ⌈22.5⌉ + 1	69	7	/25	255.255.255.128	126	10.50.1.0/25
-Humanities	16 + ⌈8⌉ + 1	25	5	/27	255.255.255.224	30	10.50.1.128/27
-Business	15 + ⌈7.5⌉ + 1	24	5	/27	255.255.255.224	30	10.50.1.160/27
-IT Staff	6 + ⌈3⌉ + 1	10	4	/28	255.255.255.240	14	10.50.1.192/28
-Usable hosts are calculated as 2^host bits − 2 (excluding the network and broadcast addresses). The gateway uses one of those usable addresses.
 **Decision:** Accepted
-**My technical reason:** I recalculated each network by hand and with a script.
-Required addresses = hosts + 50% growth (rounded up) + 1 gateway. For Computer
-Science that is 45 + 23 + 1 = 69, which needs 7 host bits (2^7 - 2 = 126 >= 69),
-so /25. The other results also check out: Wireless A 181 -> /24, Humanities 25 ->
-/27, Business 24 -> /27, IT Staff 10 -> /28. Each prefix is the smallest one that
-holds the requirement, so no address space is wasted. Copilot correctly rounded
-22.5 up to 23 instead of down. These prefixes match the ones in my
-ip-addressing.md.
+
+**My technical reason:** I recalculated this by hand and with a script. 192 is 6 x 32, so the network address sits on a block boundary. The broadcast address is the last address of the block (192 + 31 = 223), and the usable range runs from network + 1 to broadcast - 1. This matches the Business row (VLAN 20) in my addressing table. Copilot did not say which address is the gateway or how many hosts fit. In my design the gateway is the first usable address, 10.50.2.193 (the SVI on DSW-A), and a /27 holds 2^5 - 2 = 30 usable hosts.
 
 ## Interaction 2
-**My prompt:** Using those prefixes, allocate the five networks from 10.50.0.0/16 with VLSM,
-largest first, with no overlaps. For each give the network address, subnet
-mask, default gateway (first usable), usable host range, and broadcast address.
-**Copilot's recommendation:** Using the /24, /25, /27, /27, and /28 allocations, largest-first:
+**My prompt:** What wildcard mask matches the subnet 10.50.3.96/27 in a Cisco ACL?
 
-Network	Network address	Subnet mask	Default gateway	Usable host range	Broadcast
-Wireless Building A	10.50.0.0	255.255.255.0	10.50.0.1	10.50.0.1–10.50.0.254	10.50.0.255
-Computer Science	10.50.1.0	255.255.255.128	10.50.1.1	10.50.1.1–10.50.1.126	10.50.1.127
-Humanities	10.50.1.128	255.255.255.224	10.50.1.129	10.50.1.129–10.50.1.158	10.50.1.159
-Business	10.50.1.160	255.255.255.224	10.50.1.161	10.50.1.161–10.50.1.190	10.50.1.191
-IT Staff	10.50.1.192	255.255.255.240	10.50.1.193	10.50.1.193–10.50.1.206	10.50.1.207
-The next available address is 10.50.1.208.
-**Decision:** Accepted the method and calculations; modified the placement for
-my final plan.
-**My technical reason:** I verified each row. Every network address sits on its
-block boundary (the /25 at .0, the /27s at .128 and .160, the /28 at .192), the
-ranges do not overlap, each gateway is the first usable address, each broadcast
-is the last address of its block, and no host address equals a network or
-broadcast address. Copilot also placed Humanities before Business because 25
-addresses is larger than 24, which is correct for largest-first VLSM. I did not
-copy these addresses directly because this prompt covered only five networks.
-My full plan allocates 17 networks together (departments, servers, DMZ, three
-wireless and three management networks) from 10.50.0.0/16, so the placement of
-most networks differs. Wireless A (10.50.0.0/24) and Computer Science
-(10.50.1.0/25) did stay the same.
+**Copilot's recommendation:** The wildcard mask is 0.0.0.31, so the subnet is matched as `10.50.3.96 0.0.0.31`.
+
+**Decision:** Accepted
+
+**My technical reason:** A wildcard mask is the inverse of the subnet mask. The /27 mask is 255.255.255.224, and 255 - 224 = 31, so the wildcard is 0.0.0.31. A script gave the same result. The 10.50.3.96/27 subnet is my IT Sandbox VLAN, and my SANDBOX_IN ACL uses exactly this match for its deny and permit lines.
 
 ## Interaction 3
-**My prompt:** In Cisco Packet Tracer I have a Layer 3 switch named DSW-A with router ID
-10.50.5.11. It has two routed /30 uplinks: Gi1/0/1 (10.50.4.6/30, to CORE-SW1)
-and Gi1/0/2 (10.50.4.18/30, to CORE-SW2). It has these user SVIs, which must
-not form OSPF neighbors: VLAN 10 10.50.1.0/25, VLAN 20 10.50.2.192/27,
-VLAN 70 10.50.3.64/27, VLAN 80 10.50.3.192/28, VLAN 90 10.50.3.96/27,
-VLAN 100 10.50.3.128/27, VLAN 121 10.50.0.0/24, VLAN 201 10.50.3.160/27.
-Write the OSPF area 0 configuration, explain each command, and flag anything
-that may not work in Packet Tracer.
-**Copilot's recommendation:** Use passive-interface default, then explicitly enable OSPF hellos on the two routed uplinks. This advertises the connected SVI networks without forming OSPF neighbors on them.
-Text
+**My prompt:** In a Cisco DHCP pool, why should I exclude the gateway and printer addresses from the dynamic range? Answer in 3 sentences.
 
-router ospf 1
- router-id 10.50.5.11
- passive-interface default
- no passive-interface GigabitEthernet1/0/1
- no passive-interface GigabitEthernet1/0/2
- network 10.50.0.0 0.0.255.255 area 0
+**Copilot's recommendation:** Exclude them so DHCP does not lease those addresses to clients. If an address is assigned both statically and dynamically, devices can experience an IP conflict. Exclusions reserve those addresses while allowing DHCP to assign the rest of the pool.
 
-This matches the DSW-A OSPF block in the repository configuration.
+**Decision:** Accepted
 
-router ospf 1 starts OSPF process 1; the process number is locally significant.
-router-id 10.50.5.11 sets DSW-A’s OSPF router ID. If OSPF is already running, the change may require restarting the OSPF process or reloading the device to take effect.
-passive-interface default suppresses OSPF neighbor-forming hellos on all interfaces by default. Passive interfaces can still have their connected networks advertised.
-The two no passive-interface commands allow neighbor formation on the uplinks to CORE-SW1 and CORE-SW2.
-network 10.50.0.0 0.0.255.255 area 0 enables OSPF area 0 on interfaces whose addresses fall in 10.50.0.0/16. It matches the uplinks, SVIs, and the router-ID loopback; it does not mean OSPF advertises one /16 network. The SVIs remain passive, so they won’t form neighbors.
-
-Packet Tracer caveats: The repository notes its configurations have not been tested in Packet Tracer. Some Packet Tracer switch models may reject passive-interface default or may not support OSPF or routed ports. If the default-passive command is rejected, omit it and explicitly configure passive-interface for VLANs 10, 20, 70, 80, 90, 100, 121, and 201 (and Loopback0 if you want to ensure it is passive), while leaving the two uplinks non-passive. Also ensure ip routing is enabled and both routed uplinks are up; an SVI’s OSPF route is only present when the SVI is operational.
-**Decision:** Accepted (pending test in Packet Tracer)
-
-**My technical reason:** I checked the configuration against my addressing plan.
-The router ID 10.50.5.11 is DSW-A's loopback. The wildcard 0.0.255.255 matches
-every interface in 10.50.0.0/16, which includes both routed uplinks (10.50.4.6/30
-and 10.50.4.18/30), all eight VLAN SVIs, and the loopback. OSPF advertises the
-actual subnet of each interface, not one /16. With passive-interface default,
-only Gi1/0/1 and Gi1/0/2 (the uplinks to CORE-SW1 and CORE-SW2) send hellos, so
-DSW-A should form exactly two neighbors and the user VLANs stay passive.
-Copilot referenced my committed configuration, so this confirmed an existing
-design rather than independently producing one. I chose one broad network
-statement over per-subnet statements because all campus addresses are in
-10.50.0.0/16. The drawback is that it would enable OSPF on any future 10.50.x.x
-interface, which the passive default limits. I will verify with
-"show ip ospf neighbor" and update this entry if Packet Tracer rejects any command.
+**My technical reason:** This is the reason I used exclusions in my design. Each distribution switch excludes the gateway, the static printers, and a spare at the bottom of each pool. For example, the Business pool excludes 10.50.2.193 to 10.50.2.199: the gateway at .193, five printers at .194 to .198, and a spare at .199. DHCP can then only lease addresses from .200 upward, so a lease cannot collide with a static device. Copilot did not mention that the gateway address belongs to the switch SVI, which is why it must also be excluded. My DHCP test (test 14 in `verification.md`) showed clients receiving addresses in the correct range.
 
 ## Interaction 4
+**My prompt:** What is the difference between static NAT and PAT? Which should I use for a public web server and which for internal PCs? Answer in 4 sentences.
+
+**Copilot's recommendation:** Static NAT permanently maps one inside address to one public address. PAT lets many inside devices share one public address by distinguishing their connections with port numbers. Use static NAT for a public web server that needs a consistent reachable address, and PAT for internal PCs that need outbound Internet access.
+
+**Decision:** Accepted, with one addition of my own
+
+**My technical reason:** This matches my design on EDGE-RTR1. Static NAT maps the DMZ web server 10.50.3.210 to the public address 203.0.113.8, and PAT translates all internal clients to the single address 203.0.113.2. The translations appear in my EDGE-RTR1 screenshot (`screenshots/EDGE-ROUTER-NAT.png`), and tests 9 and 10 passed. Copilot left out one point: static NAT also lets outside hosts start connections to the inside server, whereas PAT only allows return traffic. That is why my firewall allows only TCP 80 and 443 to 10.50.3.210 from outside. Test 16 shows that a ping to the public address is blocked.
+
+## Interaction 5
+**My prompt:** In a Cisco extended ACL, why does the order of permit and deny lines matter? Give a 3-line example with a DNS permit before a deny.
+
+**Copilot's recommendation:** An ACL is evaluated from top to bottom and stops at the first match, so a broad deny placed first blocks traffic that a later permit was meant to allow. Its example was:
+
+```
+access-list 101 permit udp 10.50.0.0 0.0.255.255 any eq 53
+access-list 101 permit tcp 10.50.0.0 0.0.255.255 any eq 53
+access-list 101 deny ip 10.50.0.0 0.0.255.255 any
+```
+
+**Decision:** Accepted the principle. Modified the example before using it.
+
+**My technical reason:** The first-match rule is correct, and my SANDBOX_IN ACL depends on it. My DNS server 10.50.3.130 is inside 10.50.0.0/16, so if the deny to 10.50.0.0/16 came before the DNS permit, the sandbox could not resolve names. I did not copy Copilot's example for four reasons:
+- It permits DNS to any destination, but the sandbox should only reach my DNS server, so mine permits UDP port 53 only to `host 10.50.3.130`.
+- Its last line denies all traffic from 10.50.0.0/16, which would also block Internet access. My sandbox needs the Internet, so mine denies only traffic toward the internal 10.50.0.0/16 and then ends with `permit ip any any`.
+- Its final deny is redundant, because every ACL already ends with an implicit deny.
+- It does not allow DHCP, so the sandbox PC would never receive an address. Mine starts with `permit udp any eq bootpc any eq bootps`.
+
+My final ACL is named SANDBOX_IN and is applied inbound on the VLAN 90 SVI. Test 12 shows the sandbox blocked from Administration and the servers.
+
+## Interaction 6
 **My prompt:** Review this Cisco Packet Tracer Layer 3 switch configuration for errors,
 missing commands, security problems, and commands that Packet Tracer may not
 support. List each issue and the exact fix. Do not rewrite the whole config. DSW-A: enable
@@ -559,18 +526,5 @@ Accepted or kept as reference: confirming native VLAN 999 on both trunk ends
 Tracer fallbacks (4, 10, 11, 12, 21), to be used only if a command is rejected.
 
 Deferred: exact-subnet OSPF statements (5). I verified the eight SVI statements
-are correct, but I kept one /16 statement because all campus addressing is in
-
-## Interaction 5
-**My prompt:** Is this Cisco ACL correct for blocking the 10.50.3.96/27 sandbox from internal networks but allowing the Internet? Give 3 bullets max.
-
-ip access-list extended SANDBOX_IN
- permit udp any eq bootpc any eq bootps
- permit udp 10.50.3.96 0.0.0.31 host 10.50.3.130 eq domain
- deny ip 10.50.3.96 0.0.0.31 10.50.0.0 0.0.255.255
- permit ip any any
-**Copilot's recommendation:** Mostly correct if applied inbound on the VLAN 90 SVI and all internal networks to block are within 10.50.0.0/16. The DNS permit comes before the deny, so sandbox clients can reach 10.50.3.130 on UDP/53; the final permit allows other traffic, including Internet traffic.
-Check the scope: the deny won’t block internal networks outside 10.50.0.0/16. Add denies for those ranges too if they exist. As written, it also allows direct DNS to Internet servers.
-The DHCP permit is appropriate for client DHCP requests when this ACL is on the sandbox SVI. Confirm the ACL is actually applied inbound there; otherwise it won’t enforce the intended policy.
-**Decision:** Accepted with no config changes
-**My technical reason:** Copilot's answer is accurate, but it found nothing that needs fixing.
+are correct, but I kept one /16 statement because all campus addressing is in 10.50.0.0/16, and passive-interface default keeps the user VLANs from
+forming neighbors.
