@@ -131,7 +131,7 @@ Copilot was used as a design and review aid for subnet calculations, OSPF design
 | `verification.md` | Test results and evidence |
 | `CAN_Project.pkt` | The final Cisco Packet Tracer 9 file |
 | `topology-sketch.png` | Logical topology sketch from the design stage |
-| `day2-build-guide.md`, day3-build-guide.md`, `day4-guide.md` | Build and testing guides used during the project |
+| `day2-build-guide.md`,day3-build-guide.md`,`day4-guide.md` | Build and testing guides used during the project |
 | `configs/configs-day2.md` | Switch, routing, and DHCP configurations for all switches |
 | `configs/configs-day3.md` | Internet edge, firewall, DMZ, and ACL configurations |
 | `screenshots/` | Test and proof screenshots and the final topology image |
