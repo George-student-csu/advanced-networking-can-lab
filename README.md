@@ -18,7 +18,7 @@ A Campus Area Network (CAN) for a new college, designed with GitHub Copilot as a
 | DMZ, Internet, NAT, and firewall | Complete |
 | ACLs and security | Complete |
 | Wireless | Complete |
-| Verification testing | Complete (19 of 19 tests passed, see `verification.md`) |
+| Verification testing | Complete |
 
 ## Campus design
 
@@ -114,7 +114,7 @@ The DMZ is VLAN 110 (`10.50.3.208/28`) on a dedicated CAMPUS-FW1 interface throu
 
 ## Verification summary
 
-All 15 required tests and 4 extra tests passed in Packet Tracer. The tests cover workstation, wireless, server, inter-building, DHCP, DNS, and Internet connectivity, and four intentionally blocked cases: external host to an internal workstation, IT Sandbox to Administration and servers, ping to the public web server, and a department workstation to a management address. Results, screenshots, and the reasons the blocked tests are correct are in `verification.md`.
+All 15 required tests and 2 extra tests checked in Packet Tracer. The tests cover workstation, wireless, server, inter-building, DHCP, DNS, and Internet connectivity Results, screenshots and resulst are correct are in `verification.md`.
 
 ## GitHub Copilot usage
 
@@ -129,12 +129,12 @@ Copilot was used as a design and review aid for subnet calculations, OSPF design
 | `design-plan.md` | Architecture decisions, switch placement, VLAN plan, and security policy |
 | `copilot-design-log.md` | Copilot interactions and evaluation of each |
 | `verification.md` | Test results and evidence |
+| `CAN_Project.pkt` | The final Cisco Packet Tracer 9 file |
+| `topology-sketch.png` | Logical topology sketch from the design stage |
+| `day2-build-guide.md`, day3-build-guide.md`, `day4-guide.md` | Build and testing guides used during the project |
 | `configs/configs-day2.md` | Switch, routing, and DHCP configurations for all switches |
 | `configs/configs-day3.md` | Internet edge, firewall, DMZ, and ACL configurations |
-| `screenshots/` | Test screenshots and the final topology image |
-| `topology-sketch.png` | Logical topology sketch from the design stage |
-| `CAN_Project.pkt` | The final Cisco Packet Tracer 9 file |
-| `day3-build-guide.md`, `day4-guide.md` | Build and testing guides used during the project |
+| `screenshots/` | Test and proof screenshots and the final topology image |
 
 ## Known limitations
 
@@ -143,4 +143,4 @@ Copilot was used as a design and review aid for subnet calculations, OSPF design
 - **Single points of failure:** SRV-SW1 connects only to DSW-A, so the server gateway depends on one distribution switch. CAMPUS-FW1 and EDGE-RTR1 are also single devices. A production design would add redundancy.
 - **Wireless modeling:** Packet Tracer does not model radio coverage, so coverage is shown through AP placement, labels, and documentation.
 - **Access point addresses:** AP management addresses in `ip-addressing.md` are reserved for documentation and are not configurable in Packet Tracer.
-- **Simulation only:** the configurations were verified in Packet Tracer by the 19 tests in `verification.md`. They have not been run on real hardware, and some commands differ on real Cisco devices.
+- **Simulation only:** the configurations were verified in Packet Tracer by the tests in `verification.md`. They have not been run on real hardware, and some commands differ on real Cisco devices.
