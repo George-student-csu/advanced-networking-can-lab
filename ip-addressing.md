@@ -160,3 +160,65 @@ DHCP runs on the building distribution switches (DSW-A/B/C), one pool per client
 | 123 | 10.50.2.0/25 | 10.50.2.1 - 10.50.2.5 | 10.50.2.6 - 10.50.2.126 | no static clients |
 
 Printers and the gateway live in the excluded range, so a DHCP lease can never collide with a static address.
+
+## 8. Printer static addresses
+
+Every office printer uses a static address from the excluded range of its department's DHCP pool (section 7), so a dynamic lease cannot collide with it. Printers share their department's VLAN, gateway and mask. DNS for all printers is 10.50.3.130. In each office the workstation uses the odd switch port and its printer uses the next even port.
+
+| Department (VLAN) | Printers | Address range | Mask | Gateway |
+|---|---|---|---|---|
+| CS (10) | 5 | 10.50.1.2 - 10.50.1.6 | 255.255.255.128 | 10.50.1.1 |
+| BUS (20) | 5 | 10.50.2.194 - 10.50.2.198 | 255.255.255.224 | 10.50.2.193 |
+| ADM (70) | 5 | 10.50.3.66 - 10.50.3.70 | 255.255.255.224 | 10.50.3.65 |
+| ITS (80) | 3 | 10.50.3.194 - 10.50.3.196 | 255.255.255.240 | 10.50.3.193 |
+| ENG (30) | 7 | 10.50.2.130 - 10.50.2.136 | 255.255.255.192 | 10.50.2.129 |
+| MS (40) | 7 | 10.50.2.226 - 10.50.2.232 | 255.255.255.224 | 10.50.2.225 |
+| HUM (50) | 6 | 10.50.3.2 - 10.50.3.7 | 255.255.255.224 | 10.50.3.1 |
+| ART (60) | 5 | 10.50.3.34 - 10.50.3.38 | 255.255.255.224 | 10.50.3.33 |
+| **Total** | **43** | | | |
+
+| Printer | Address | Gateway | VLAN | Switch | Port |
+|---|---|---|---|---|---|
+| A-CS-PRN01 | 10.50.1.2/25 | 10.50.1.1 | 10 | BLDGA-F2-SW1 | fa0/2 |
+| A-CS-PRN02 | 10.50.1.3/25 | 10.50.1.1 | 10 | BLDGA-F2-SW1 | fa0/4 |
+| A-CS-PRN03 | 10.50.1.4/25 | 10.50.1.1 | 10 | BLDGA-F2-SW1 | fa0/6 |
+| A-CS-PRN04 | 10.50.1.5/25 | 10.50.1.1 | 10 | BLDGA-F2-SW1 | fa0/8 |
+| A-CS-PRN05 | 10.50.1.6/25 | 10.50.1.1 | 10 | BLDGA-F2-SW1 | fa0/10 |
+| A-BUS-PRN01 | 10.50.2.194/27 | 10.50.2.193 | 20 | BLDGA-F2-SW1 | fa0/12 |
+| A-BUS-PRN02 | 10.50.2.195/27 | 10.50.2.193 | 20 | BLDGA-F2-SW1 | fa0/14 |
+| A-BUS-PRN03 | 10.50.2.196/27 | 10.50.2.193 | 20 | BLDGA-F2-SW1 | fa0/16 |
+| A-BUS-PRN04 | 10.50.2.197/27 | 10.50.2.193 | 20 | BLDGA-F2-SW1 | fa0/18 |
+| A-BUS-PRN05 | 10.50.2.198/27 | 10.50.2.193 | 20 | BLDGA-F2-SW1 | fa0/20 |
+| A-ADM-PRN01 | 10.50.3.66/27 | 10.50.3.65 | 70 | BLDGA-F2-SW2 | fa0/2 |
+| A-ADM-PRN02 | 10.50.3.67/27 | 10.50.3.65 | 70 | BLDGA-F2-SW2 | fa0/4 |
+| A-ADM-PRN03 | 10.50.3.68/27 | 10.50.3.65 | 70 | BLDGA-F2-SW2 | fa0/6 |
+| A-ADM-PRN04 | 10.50.3.69/27 | 10.50.3.65 | 70 | BLDGA-F2-SW2 | fa0/8 |
+| A-ADM-PRN05 | 10.50.3.70/27 | 10.50.3.65 | 70 | BLDGA-F2-SW2 | fa0/10 |
+| A-ITS-PRN01 | 10.50.3.194/28 | 10.50.3.193 | 80 | BLDGA-F2-SW2 | fa0/12 |
+| A-ITS-PRN02 | 10.50.3.195/28 | 10.50.3.193 | 80 | BLDGA-F2-SW2 | fa0/14 |
+| A-ITS-PRN03 | 10.50.3.196/28 | 10.50.3.193 | 80 | BLDGA-F2-SW2 | fa0/16 |
+| B-ENG-PRN01 | 10.50.2.130/26 | 10.50.2.129 | 30 | BLDGB-F2-SW1 | fa0/2 |
+| B-ENG-PRN02 | 10.50.2.131/26 | 10.50.2.129 | 30 | BLDGB-F2-SW1 | fa0/4 |
+| B-ENG-PRN03 | 10.50.2.132/26 | 10.50.2.129 | 30 | BLDGB-F2-SW1 | fa0/6 |
+| B-ENG-PRN04 | 10.50.2.133/26 | 10.50.2.129 | 30 | BLDGB-F2-SW1 | fa0/8 |
+| B-ENG-PRN05 | 10.50.2.134/26 | 10.50.2.129 | 30 | BLDGB-F2-SW1 | fa0/10 |
+| B-ENG-PRN06 | 10.50.2.135/26 | 10.50.2.129 | 30 | BLDGB-F2-SW1 | fa0/12 |
+| B-ENG-PRN07 | 10.50.2.136/26 | 10.50.2.129 | 30 | BLDGB-F2-SW1 | fa0/14 |
+| B-MS-PRN01 | 10.50.2.226/27 | 10.50.2.225 | 40 | BLDGB-F2-SW2 | fa0/2 |
+| B-MS-PRN02 | 10.50.2.227/27 | 10.50.2.225 | 40 | BLDGB-F2-SW2 | fa0/4 |
+| B-MS-PRN03 | 10.50.2.228/27 | 10.50.2.225 | 40 | BLDGB-F2-SW2 | fa0/6 |
+| B-MS-PRN04 | 10.50.2.229/27 | 10.50.2.225 | 40 | BLDGB-F2-SW2 | fa0/8 |
+| B-MS-PRN05 | 10.50.2.230/27 | 10.50.2.225 | 40 | BLDGB-F2-SW2 | fa0/10 |
+| B-MS-PRN06 | 10.50.2.231/27 | 10.50.2.225 | 40 | BLDGB-F2-SW2 | fa0/12 |
+| B-MS-PRN07 | 10.50.2.232/27 | 10.50.2.225 | 40 | BLDGB-F2-SW2 | fa0/14 |
+| C-HUM-PRN01 | 10.50.3.2/27 | 10.50.3.1 | 50 | BLDGC-F2-SW1 | fa0/2 |
+| C-HUM-PRN02 | 10.50.3.3/27 | 10.50.3.1 | 50 | BLDGC-F2-SW1 | fa0/4 |
+| C-HUM-PRN03 | 10.50.3.4/27 | 10.50.3.1 | 50 | BLDGC-F2-SW1 | fa0/6 |
+| C-HUM-PRN04 | 10.50.3.5/27 | 10.50.3.1 | 50 | BLDGC-F2-SW1 | fa0/8 |
+| C-HUM-PRN05 | 10.50.3.6/27 | 10.50.3.1 | 50 | BLDGC-F2-SW1 | fa0/10 |
+| C-HUM-PRN06 | 10.50.3.7/27 | 10.50.3.1 | 50 | BLDGC-F2-SW1 | fa0/12 |
+| C-ART-PRN01 | 10.50.3.34/27 | 10.50.3.33 | 60 | BLDGC-F2-SW1 | fa0/14 |
+| C-ART-PRN02 | 10.50.3.35/27 | 10.50.3.33 | 60 | BLDGC-F2-SW1 | fa0/16 |
+| C-ART-PRN03 | 10.50.3.36/27 | 10.50.3.33 | 60 | BLDGC-F2-SW1 | fa0/18 |
+| C-ART-PRN04 | 10.50.3.37/27 | 10.50.3.33 | 60 | BLDGC-F2-SW1 | fa0/20 |
+| C-ART-PRN05 | 10.50.3.38/27 | 10.50.3.33 | 60 | BLDGC-F2-SW1 | fa0/22 |
