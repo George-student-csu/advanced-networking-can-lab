@@ -17,7 +17,7 @@ Every row below starts as "Not yet tested". I change the Actual and Result colum
 | 9 | Internal workstation to Internet | PC-CS | 198.51.100.10 | Reachable, source translated by PAT | Reachable, source translated by PAT | Pass | [Test9](screenshots/Test9.png) |
 | 10 | External host to DMZ web server | EXT-HOST1 | http://203.0.113.8 | Web page loads | Web page loaded | Pass | [Test10](screenshots/Test10.png) |
 | 11 | External host to internal workstation | EXT-HOST1 | PC-CS 10.50.1.8 | Blocked | Blocked | Pass | [Test11](screenshots/Test11.png) |
-| 12 | IT Sandbox to prohibited administrative resource | PC-SBX | PC-ADM 10.50.3.72 and FILE-SRV1 10.50.3.133 | Blocked | Reachable | Fail | [Test12](screenshots/Test12.png) |
+| 12 | IT Sandbox to prohibited administrative resource | PC-SBX | PC-ADM 10.50.3.72 and FILE-SRV1 10.50.3.133 | Blocked | Blocked | Pass | [Test12](screenshots/Test12.png) |
 | 13 | Inter-building routing | PC-ENG | PC-HUM 10.50.3.9 | Reachable | Reachable | Pass | [Test13](screenshots/Test13.png) |
 | 14 | DHCP assignment | Each test PC | `ipconfig /all` | Correct subnet, gateway, DNS | Correct subnet, gateway, DNS | Pass | [Test14](screenshots/Test14.png) |
 | 15 | DNS name resolution | PC-CS | web-dmz1.northstar.test | Resolves to 10.50.3.210 | Resolved to 10.50.3.210 | Pass | [Test15](screenshots/Test15.png) |
@@ -27,7 +27,7 @@ Every row below starts as "Not yet tested". I change the Actual and Result colum
 | # | Test | Source | Destination | Expected | Actual | Result | Evidence |
 |---|---|---|---|---|---|---|---|
 | 16 | Public web server only allows web ports | EXT-HOST1 | ping 203.0.113.8 | Blocked | Blocked | Pass | [Test16](screenshots/Test16.png) |
-| 17 | Management network is protected | PC-CS | BLDGA-F1-SW1 10.50.3.162 | Blocked (PC-ITS succeeds) | Reachable (PC-ITS succeeds) | Fail | [Test17](screenshots/Test17.png) |
+| 17 | Management network is protected | PC-CS | BLDGA-F1-SW1 10.50.3.162 | Blocked (PC-ITS succeeds) | Blocked (PC-ITS succeeds) | Pass | [Test17](screenshots/Test17.png) |
 
 ## Why the blocked tests are correct
 
