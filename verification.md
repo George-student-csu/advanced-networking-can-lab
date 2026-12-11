@@ -9,9 +9,9 @@ Every row below starts as "Not yet tested". I change the Actual and Result colum
 | 1 | Department workstation to local gateway | PC-CS | 10.50.1.1 | Reachable | Reachable | Pass | [Test1](screenshots/Test1.png) |
 | 2 | Department workstation to another building | PC-CS | PC-ENG | Reachable | Reachable | Pass | [Test2](screenshots/Test2.png) |
 | 3 | Department workstation to campus server | PC-CS | FILE-SRV1 10.50.3.133 | Reachable | Reachable | Pass | [Test3](screenshots/Test3.png) |
-| 4 | Wireless client to wireless gateway | Smartphone (Building A) | 10.50.0.1 | Reachable | Reachable | Pass | [Test4](screenshots/Test4.png) |
-| 5 | Wireless client to campus server | Smartphone | FILE-SRV1 10.50.3.133 | Reachable | Reachable | Pass | [Test5](screenshots/Test5.png) |
-| 6 | Wireless client to Internet | Smartphone | 198.51.100.10 | Reachable | Reachable | Pass | [Test6](screenshots/Test6.png) |
+| 4 | Wireless client to wireless gateway | Tablet (Building A) | 10.50.0.1 | Reachable | Reachable | Pass | [Test4](screenshots/Test4.png) |
+| 5 | Wireless client to campus server | Tablet | FILE-SRV1 10.50.3.133 | Reachable | Reachable | Pass | [Test5](screenshots/Test5.png) |
+| 6 | Wireless client to Internet | Tablet | 198.51.100.10 | Reachable | Reachable | Pass | [Test6](screenshots/Test6.png) |
 | 7 | Administrative workstation to authorized server | PC-ADM (10.50.3.72) | APP-SRV1 10.50.3.131 | Reachable | Reachable | Pass | [Test7](screenshots/Test7.png) |
 | 8 | IT workstation to infrastructure device | PC-ITS | BLDGA-F1-SW1 10.50.3.162 | Reachable | Reachable | Pass | [Test8](screenshots/Test8.png) |
 | 9 | Internal workstation to Internet | PC-CS | 198.51.100.10 | Reachable, source translated by PAT | Reachable, source translated by PAT | Pass | [Test9](screenshots/Test9.png) |
